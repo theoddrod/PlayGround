@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10151b">
+  <title>Constelação — Tática</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Constelação"><span class="brand-mark">✦</span><span>CONSTELAÇÃO<small>COMBATE TÁTICO</small></span></a>
+      <div class="encounter"><span class="live-dot"></span>ENCONTRO DE TESTE <b>·</b> RUÍNAS <b>·</b> RODADA <strong id="round">1</strong></div>
+      <button class="icon-button" id="helpBtn" aria-label="Ajuda">?</button>
+    </header>
+    <section class="battle-layout">
+      <aside class="roster panel">
+        <div class="panel-kicker">ORDEM DE INICIATIVA <span id="turnCount">01 / 06</span></div>
+        <div id="turnOrder" class="turn-list"></div>
+        <div class="legend"><span><i class="dot ally"></i>ALIADOS</span><span><i class="dot foe"></i>INIMIGOS</span></div>
+        <div class="roster-tip"><span class="tip-icon">⌖</span><span>Selecione uma unidade para ver suas ações e estado.</span></div>
+      </aside>
+      <section class="arena-wrap">
+        <div class="arena-top"><div><span class="eyebrow">CAMPO DE BATALHA</span><h1>Passagem das Ruínas</h1></div><div class="arena-tags"><span>▦ 9 × 7</span><span>◈ ISOMÉTRICO</span></div></div>
+        <div class="arena-frame"><canvas id="battlefield" aria-label="Campo de batalha tático"></canvas>
+          <div class="map-label"><span class="map-label-dot"></span>SETOR 04 <b>·</b> TERRENO ABERTO</div>
+          <div id="toast" class="toast" aria-live="polite"></div>
+          <div class="canvas-controls"><span>ARRASTE PARA MOVER A CÂMERA</span><span>TOQUE NUMA CASA PARA SELECIONAR</span></div>
+        </div>
+        <div class="combat-log panel"><div class="panel-kicker">REGISTRO DE COMBATE</div><div id="combatLog" class="log-lines"></div></div>
+      </section>
+      <aside class="detail panel" id="detailPanel"></aside>
+    </section>
+    <footer><span>✦ &nbsp; UM COMBATE DE CONSTELAÇÃO</span><span>PROTÓTIPO JOGÁVEL <b>·</b> TOQUE OU CLIQUE PARA JOGAR</span><button id="restartBtn">↻ &nbsp; REINICIAR ENCONTRO</button></footer>
+  </main>
+  <div class="modal-backdrop hidden" id="helpModal"><section class="help-card"><button class="close-modal" id="closeHelp">×</button><span class="eyebrow">COMO JOGAR</span><h2>Uma batalha, um turno de cada vez.</h2><p>Selecione um aliado quando chegar a vez dele. <b>Mover</b> e <b>Aspectos</b> gastam pontos de ação; você pode fazer ambos na mesma rodada. Clique em uma casa destacada para mover ou em um inimigo para atacar.</p><p>O combate usa iniciativa, alcance e uma rolagem de d20 contra a Defesa. Unidades derrotadas são removidas do encontro.</p><button class="primary-button" id="gotIt">ENTENDI</button></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
